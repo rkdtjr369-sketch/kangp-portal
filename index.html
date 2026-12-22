@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>kangp.xyz · 사역 포털</title>
-<meta name="description" content="kangp.xyz — 말씀·예배·공동체 허브. 설교, QT, 콘티, 셀관리, 고등부 학생관리, 통성경으로 이어지는 사역 포털.">
+<meta name="description" content="kangp.xyz — 말씀·예배·공동체 허브. 설교, QT, 콘티, 셀관리, 고등부 학생관리, 2026 졸업장, 통성경으로 이어지는 사역 포털.">
 <meta name="theme-color" content="#F4F4F5">
 <meta property="og:title" content="kangp.xyz · 사역 포털">
-<meta property="og:description" content="말씀·예배·공동체 허브 — 설교 · QT · 콘티 · 셀관리 · 고등부 학생관리 · 통성경">
+<meta property="og:description" content="말씀·예배·공동체 허브 — 설교 · QT · 콘티 · 셀관리 · 고등부 학생관리 · 2026 졸업장 · 통성경">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23FFFFFF'/%3E%3Crect x='5' y='5' width='10' height='10' rx='2.5' fill='%23111827'/%3E%3Crect x='17' y='5' width='10' height='10' rx='2.5' fill='%23111827'/%3E%3Crect x='5' y='17' width='10' height='10' rx='2.5' fill='%23111827'/%3E%3Crect x='17' y='17' width='10' height='10' rx='2.5' fill='%232563EB'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -800,7 +800,7 @@ button{font:inherit;color:inherit}
 
   <footer class="footer">
     <span>© <span id="footerYear">2026</span> <strong>kangp.xyz</strong> · 말씀·예배·공동체 허브</span>
-    <span>설교 · QT · 콘티 · 셀관리 · 고등부 학생관리 · 통성경</span>
+    <span>설교 · QT · 콘티 · 셀관리 · 고등부 학생관리 · 2026 졸업장 · 통성경</span>
   </footer>
 </div>
 
@@ -889,6 +889,16 @@ const PORTAL_CONFIG = {
       status: "preparing"
     },
     {
+      id: "graduation",
+      name: "2026 졸업장",
+      host: "kangp-graduation.rkdtjr369-conference.workers.dev",
+      url: "https://kangp-graduation.rkdtjr369-conference.workers.dev",
+      category: "공동체",
+      description: "나에게 쓰는 졸업장 — 수고한 나의 2026년에게",
+      icon: "medal",
+      status: "live"
+    },
+    {
       id: "bible",
       name: "통성경",
       host: "bible.kangp.xyz",
@@ -929,6 +939,10 @@ const ICONS = {
     <path d="M2.7 9.3L12 5l9.3 4.3L12 13.6 2.7 9.3z"/>
     <path d="M6.6 11.1v4.4c1.4 1.4 3.3 2.2 5.4 2.2s4-.8 5.4-2.2v-4.4"/>
     <path d="M21.3 9.3v4.8"/>
+  </svg>`,
+  medal: `<svg ${ICON_ATTRS}>
+    <circle cx="12" cy="8.6" r="5.1"/>
+    <path d="M9.4 13L7.8 20.6L12 18.3L16.2 20.6L14.6 13"/>
   </svg>`,
   bible: `<svg ${ICON_ATTRS}>
     <path d="M6.4 3.5h11.2A1.9 1.9 0 0 1 19.5 5.4v13.2a1.9 1.9 0 0 1-1.9 1.9H6.4A2.4 2.4 0 0 1 4 18.1V5.9a2.4 2.4 0 0 1 2.4-2.4z"/>
