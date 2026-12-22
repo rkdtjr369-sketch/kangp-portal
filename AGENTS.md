@@ -54,7 +54,7 @@ OpenCode가 이 프로젝트를 이어서 수정·배포·관리할 때 읽는 �
 | 메뉴 | 주소 | 카테고리 | 설명 | 상태 |
 | --- | --- | --- | --- | --- |
 | 설교 | `sermon.kangp.xyz` | 말씀·예배 | 주일·수요 설교 말씀 아카이브 | `preparing` (준비 중) |
-| QT | `qt.kangp.xyz` | 말씀·예배 | 매일의 묵상과 기도 나눔 | `preparing` |
+| QT | `my-qt.rkdtjr369-conference.workers.dev` | 말씀·예배 | 매일의 묵상과 기도 나눔 | **`live` (운영 중)** |
 | 콘티 | `conti.kangp.xyz` | 말씀·예배 | 예배 찬양 콘티와 악보 | `preparing` |
 | 셀관리 | `cell.kangp.xyz` | 공동체 | 셀 모임 일정과 나눔 기록 | `preparing` |
 | 고등부 학생관리 | `youth.kangp.xyz` | 공동체 | 고등부 학생 명단·출석 관리 | `preparing` |
@@ -82,6 +82,9 @@ OpenCode가 이 프로젝트를 이어서 수정·배포·관리할 때 읽는 �
 - **2026 졸업장 페이지**는 별도 Cloudflare Worker(`kangp-graduation`)로 배포되어 이 포털의 "2026 졸업장" 카드(`status: "live"`)에서 연결됩니다.
   - 라이브 주소: <https://kangp-graduation.rkdtjr369-conference.workers.dev> (소스: `../졸업장/`, 재배포는 그 폴더에서 `npx wrangler deploy`)
   - `kangp.xyz`가 Cloudflare로 넘어간 뒤에는 이 Worker에 커스텀 도메인(예: `graduation.kangp.xyz`)을 붙이고 카드의 `host`/`url`을 교체하면 됩니다.
+- **My QT(나의 묵상 달력) 페이지**는 별도 Cloudflare Worker(`my-qt`)로 배포되어 이 포털의 "QT" 카드(`status: "live"`)에서 연결됩니다.
+  - 라이브 주소: <https://my-qt.rkdtjr369-conference.workers.dev> (소스: `../my-qt/`, D1 데이터베이스 + Durable Object 사용 — 재배포는 그 폴더에서 `npm run build` 후 `npx wrangler deploy --config wrangler.production.jsonc`)
+  - `kangp.xyz`가 Cloudflare로 넘어간 뒤에는 이 Worker에 커스텀 도메인(예: `qt.kangp.xyz`)을 붙이고 카드의 `host`/`url`을 교체하면 됩니다.
 - 저장소·도메인 관련 계정 인증은 OpenCode 실행 환경의 `gh`(GitHub CLI) / `npx wrangler` 로그인 상태를 따릅니다.
 
 ## 5. 수정 방법
