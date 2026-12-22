@@ -47,7 +47,7 @@ OpenCode가 이 프로젝트를 이어서 수정·배포·관리할 때 읽는 �
 - 보더·그림자·비활성 별 등은 위 잉크/액센트의 반투명(`rgba(17,24,39,…)`, `rgba(37,99,235,…)`)만 사용합니다.
 - 폰트: `Pretendard Variable` → Pretendard → Apple SD Gothic Neo → Noto Sans KR → Malgun Gothic 순 폴백.
 
-## 3. 메뉴 구성 (6개)
+## 3. 메뉴 구성 (7개)
 
 `index.html` 하단 `<script>` 첫 부분의 `PORTAL_CONFIG.sites`에 그대로 정의되어 있습니다.
 
@@ -58,13 +58,14 @@ OpenCode가 이 프로젝트를 이어서 수정·배포·관리할 때 읽는 �
 | 콘티 | `conti.kangp.xyz` | 말씀·예배 | 예배 찬양 콘티와 악보 | `preparing` |
 | 셀관리 | `cell.kangp.xyz` | 공동체 | 셀 모임 일정과 나눔 기록 | `preparing` |
 | 고등부 학생관리 | `youth.kangp.xyz` | 공동체 | 고등부 학생 명단·출석 관리 | `preparing` |
+| 2026 졸업장 | `kangp-graduation.rkdtjr369-conference.workers.dev` | 공동체 | 나에게 쓰는 졸업장 — 수고한 나의 2026년에게 | **`live` (운영 중)** |
 | 통성경 | `bible.kangp.xyz` | 말씀·예배 | 365일 통성경 읽기 도우미 | `preparing` |
 
 ### 구현된 기능 (전부 유지)
 
 - 오늘 날짜 표시(매 분 갱신), `© 연도` 자동 반영
 - 검색: 이름·주소·카테고리·설명 다중 토큰 검색, `/` 단축키로 포커스, `Esc`로 지우기, 결과 수 안내, 결과 없음 화면 + `전체 보기`
-- 카테고리 필터 pill: `전체 6`, `즐겨찾기`(개수 표시), `말씀·예배`, `공동체`
+- 카테고리 필터 pill: `전체 7`, `즐겨찾기`(개수 표시), `말씀·예배`, `공동체`
 - 그리드/목록 보기 전환(선택 `localStorage` 유지)
 - 즐겨찾기 별 토글(`localStorage` 유지, `aria-pressed`·개수 반영)
 - `preparing` 카드 클릭(또는 Enter/Space) → **준비 중 안내 모달**: 카테고리·상태 배지·설명·`https://<서브도메인>` 주소·`주소 복사` 버튼(성공 시 `복사됨 ✓`)·`확인`, `Esc`/배경 클릭 닫기, 포커스 복귀, Tab 순환
@@ -78,6 +79,9 @@ OpenCode가 이 프로젝트를 이어서 수정·배포·관리할 때 읽는 �
   - 자동연장: **ON**
 - **웹 호스팅은 아직 구매하지 않음** → 유료 웹호스팅 없이 **Cloudflare Pages 무료**로 배포하는 것을 전제로 합니다.
 - 네임서버는 아직 호스팅케이알 기본값이며, Cloudflare로 이전해야 합니다(아래 6장).
+- **2026 졸업장 페이지**는 별도 Cloudflare Worker(`kangp-graduation`)로 배포되어 이 포털의 "2026 졸업장" 카드(`status: "live"`)에서 연결됩니다.
+  - 라이브 주소: <https://kangp-graduation.rkdtjr369-conference.workers.dev> (소스: `../졸업장/`, 재배포는 그 폴더에서 `npx wrangler deploy`)
+  - `kangp.xyz`가 Cloudflare로 넘어간 뒤에는 이 Worker에 커스텀 도메인(예: `graduation.kangp.xyz`)을 붙이고 카드의 `host`/`url`을 교체하면 됩니다.
 - 저장소·도메인 관련 계정 인증은 OpenCode 실행 환경의 `gh`(GitHub CLI) / `npx wrangler` 로그인 상태를 따릅니다.
 
 ## 5. 수정 방법
@@ -219,7 +223,7 @@ Cloudflare 대시보드 → **Workers 및 Pages** → `kangp-portal` 프로젝�
 
 - [ ] `https://kangp-portal.pages.dev` 에서 포털이 열린다
 - [ ] Cloudflare 대시보드에서 `kangp.xyz`가 **Active**이고, Pages **사용자 지정 도메인**에 `kangp.xyz`가 연결되어 있다
-- [ ] `https://kangp.xyz` 에서 카드 6개, 검색(`/`·`Esc`), 필터, 즐겨찾기, 그리드/목록 전환이 동작한다
+- [ ] `https://kangp.xyz` 에서 카드 7개, 검색(`/`·`Esc`), 필터, 즐겨찾기, 그리드/목록 전환이 동작한다
 - [ ] `준비 중` 카드를 누르면 주소 안내 모달이 뜨고 `주소 복사` → `복사됨 ✓` 가 된다
 - [ ] 모바일 390px 폭에서 가로 스크롤·넘침이 없다
 - [ ] 새로고침 후에도 즐겨찾기·보기 방식이 유지된다
